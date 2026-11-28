@@ -291,3 +291,135 @@ function copyTelegramHandle() {
     showToast('Telegram handle: @JARVIS75');
   }
 }
+
+
+// ==========================================================================
+// INTERACTIVE CREATOR SUITE ENGINE (100% Client-Side, Evergreen)
+// ==========================================================================
+
+function switchCreatorTab(tabId) {
+  document.querySelectorAll('.creator-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+  });
+  document.querySelectorAll('.creator-tool-pane').forEach(pane => {
+    pane.classList.toggle('active', pane.id === tabId);
+  });
+}
+
+// Tool 1: 3-Second Viral Hook Analyzer
+const POWER_WORDS = ['secret', 'stop', 'never', 'how', 'warning', 'exposed', 'mistake', 'insane', 'hidden', 'cheat', 'hack', 'banned', 'algorithm', 'nobody', 'truth', 'free', 'crazy', 'worst', 'best', 'shocking', 'before', 'why'];
+
+function analyzeHookScript() {
+  const input = document.getElementById('hookInputText')?.value?.trim();
+  const archetype = document.getElementById('hookArchetypeSelect')?.value || 'curiosity';
+  const resultCard = document.getElementById('hookResultCard');
+  if (!input || !resultCard) {
+    showToast('Please type an opening hook script first.');
+    return;
+  }
+
+  const words = input.toLowerCase().split(/\s+/);
+  const wordCount = words.length;
+
+  let score = 50;
+  let matches = [];
+
+  words.forEach(w => {
+    const cleanWord = w.replace(/[^a-z]/g, '');
+    if (POWER_WORDS.includes(cleanWord) && !matches.includes(cleanWord)) {
+      matches.push(cleanWord);
+      score += 10;
+    }
+  });
+
+  // Archetype bonuses
+  if (archetype === 'curiosity' && (input.includes('?') || input.includes('...'))) score += 8;
+  if (archetype === 'stakes' && (input.includes("don't") || input.includes('never') || input.includes('stop'))) score += 12;
+  if (archetype === 'hack' && (input.includes('this') || input.includes('how to'))) score += 10;
+
+  // Word count pacing penalty/bonus (ideal 3-second hook is 6 to 14 words)
+  if (wordCount >= 6 && wordCount <= 14) {
+    score += 15;
+  } else if (wordCount > 18) {
+    score -= 12; // Too long for 3 seconds
+  } else if (wordCount < 4) {
+    score -= 8;
+  }
+
+  score = Math.min(99, Math.max(34, score));
+
+  // Determine drop-off risk
+  let risk = 'Moderate Drop-Off Risk';
+  let riskColor = 'text-warning';
+  let tier = 'Cohort Testing Tier (1K - 10K Views)';
+  if (score >= 82) {
+    risk = 'Ultra-Low 3s Drop-Off (High Retention Cliff Retention)';
+    riskColor = 'text-success';
+    tier = 'High Viral Velocity (>100K+ FYP Potential)';
+  } else if (score < 60) {
+    risk = 'High Swipe-Away Cliff Risk (Over 65% drop-off)';
+    riskColor = 'text-danger';
+    tier = '500-View Algorithmic Jail Risk';
+  }
+
+  document.getElementById('hookScoreNumber').textContent = score + ' / 100';
+  document.getElementById('hookRiskText').textContent = risk;
+  document.getElementById('hookRiskText').className = 'tool-metric-val ' + riskColor;
+  document.getElementById('hookTierText').textContent = tier;
+  document.getElementById('hookKeywordsFound').textContent = matches.length > 0 ? matches.join(', ') : 'None detected (Add triggers like: "Stop", "Secret", "Never")';
+  
+  resultCard.classList.remove('hidden');
+  resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  showToast(`Hook Analyzed: Score ${score}/100!`);
+}
+
+// Tool 2: Safe Zone Mockup Simulator
+function updateSafeZoneText() {
+  const customText = document.getElementById('safeZoneCustomInput')?.value || 'Test Your Caption Safe Margin Here';
+  const textElem = document.getElementById('mockupCaptionPreview');
+  if (textElem) {
+    textElem.textContent = customText;
+  }
+}
+
+function toggleSafeZoneOverlay(type) {
+  const canvas = document.getElementById('safeZoneCanvas');
+  if (!canvas) return;
+  canvas.classList.toggle('hide-' + type);
+}
+
+// Tool 3: Retention & FYP Tier Calculator
+function calculateRetentionTier() {
+  const duration = parseFloat(document.getElementById('calcDuration')?.value) || 30;
+  const watchTime = parseFloat(document.getElementById('calcWatchTime')?.value) || 18;
+  const completion = parseFloat(document.getElementById('calcCompletion')?.value) || 60;
+  const resultCard = document.getElementById('calcResultCard');
+
+  if (!resultCard) return;
+
+  const retentionRatio = Math.min(100, (watchTime / duration) * 100);
+  
+  let fypTier = 'Tier 1: Basic 500-View Testing Pool';
+  let fypBadgeClass = 'pill-gray';
+  let recommendation = 'Your completion rate is below 40%. The algorithm drops testing after the first 300-500 impressions. Shorten the intro or ramp video pacing.';
+
+  if (completion >= 68 || (duration >= 45 && retentionRatio >= 60)) {
+    fypTier = 'Tier 3: Viral Mainstream FYP Push (100K - 1M+ Views)';
+    fypBadgeClass = 'pill-green';
+    recommendation = 'Top 1% viral metrics! Pacing and completion are high enough to trigger cross-regional recommendation waves.';
+  } else if (completion >= 45 || retentionRatio >= 50) {
+    fypTier = 'Tier 2: Active Momentum Push (10K - 50K Views)';
+    fypBadgeClass = 'pill-cyan';
+    recommendation = 'Solid performance. Boost comment replies and saves in the first 2 hours to push this into Tier 3 viral distribution.';
+  }
+
+  document.getElementById('resRetentionRatio').textContent = retentionRatio.toFixed(1) + '%';
+  document.getElementById('resCompletionRate').textContent = completion + '%';
+  document.getElementById('resFypTier').textContent = fypTier;
+  document.getElementById('resFypTier').className = 'feature-tag-pill ' + fypBadgeClass;
+  document.getElementById('resRecommendation').textContent = recommendation;
+
+  resultCard.classList.remove('hidden');
+  resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  showToast('Retention & Algorithm Velocity Calculated!');
+}
