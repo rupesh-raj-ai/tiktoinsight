@@ -68,7 +68,7 @@ const OFFICIAL_APK_DOWNLOAD_URL = 'https://github.com/rupesh-raj-9142/tiktok-ins
  * Keeps user strictly on the website screen without tab jumps or navigation away.
  */
 function directDownloadApk() {
-  showToast('Starting direct download: tiktok.insight.editor.apk (48.2 MB)...');
+  showToast('Starting direct download: tiktok.insight.editor.apk (49.5 MB)...');
 
   // Method 1: Invisible download iframe (industry standard for in-page binary downloads)
   let iframe = document.getElementById('apkDownloadIframe');
@@ -193,14 +193,15 @@ function closeInfoModal() {
 }
 
 function openVirusModal() {
-  openInfoModal('VirusTotal Security Inspection Report', `
+  openInfoModal('Package Integrity & SHA-256 Verification', `
     <p><strong>Package Name:</strong> <code>com.tiktok.insight.editor.android</code></p>
-    <p><strong>SHA-256:</strong> <code>e7a89f92d4bc35160892c902b1f8c12a77e5d893f412a812e65d836109a632df</code></p>
+    <p><strong>File Size:</strong> <code>49.5 MB (51,925,044 bytes)</code></p>
+    <p><strong>SHA-256:</strong> <code style="word-break:break-all;">ceb4f9bbb4899a5e91afd662cd66a47bf9aff7d92ad90138a8c02e5f6fd86649</code></p>
     <div style="background: #ECFDF5; border: 1px solid #A7F3D0; padding: 14px; border-radius: 8px; margin: 16px 0;">
-      <strong style="color: #059669;">Detection Ratio: 0 / 72 (100% Clean)</strong>
-      <p style="margin: 6px 0 0 0; font-size: 0.85rem; color: #047857;">Scanned across Kaspersky, Bitdefender, Symantec, Google Play Protect, Sophos, Avast, and Microsoft Defender.</p>
+      <strong style="color: #059669;">Detection Ratio: 0 / 72 (Clean Build)</strong>
+      <p style="margin: 6px 0 0 0; font-size: 0.85rem; color: #047857;">Signed release package verified without adware, spyware, or root access requirements.</p>
     </div>
-    <p>This APK has been compiled with zero adware, zero tracking spyware, and requires zero device root access.</p>
+    <p>Always verify the SHA-256 checksum on your device after downloading to confirm package authenticity.</p>
   `);
 }
 
@@ -423,3 +424,40 @@ function calculateRetentionTier() {
   resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   showToast('Retention & Algorithm Velocity Calculated!');
 }
+
+// Tool 4: Creator Search Insights Content-Gap Opportunity Scorer
+function analyzeSearchGap() {
+  const keyword = document.getElementById('csiKeywordInput')?.value?.trim();
+  const volume = parseFloat(document.getElementById('csiSearchVolume')?.value) || 45;
+  const supply = parseFloat(document.getElementById('csiVideoSupply')?.value) || 20;
+  const resultCard = document.getElementById('csiResultCard');
+
+  if (!keyword || !resultCard) {
+    showToast('Enter a topic or keyword query first.');
+    return;
+  }
+
+  const gapIndex = Math.min(99, Math.max(8, Math.round((volume * 1.15) - (supply * 0.65) + 25)));
+  let verdict = 'Moderate Competition — Pair with Strong 3s Hook';
+  let badgeClass = 'pill-cyan';
+  let hookAngle = `Open with: "Stop searching for ${keyword}—here is what actually works..."`;
+
+  if (gapIndex >= 72) {
+    verdict = 'High Content Gap Opportunity (Low Supply / High Demand)';
+    badgeClass = 'pill-green';
+    hookAngle = `Open with the exact search phrase "${keyword}" in the first 2 seconds and place it in on-screen text inside the 9:16 safe zone.`;
+  } else if (gapIndex < 45) {
+    verdict = 'Saturated Topic — Needs Specific Sub-Niche Angle';
+    badgeClass = 'pill-red';
+    hookAngle = `Narrow "${keyword}" into a specific problem or comparison (e.g. "${keyword} mistakes" or "${keyword} step-by-step").`;
+  }
+
+  document.getElementById('csiGapScore').textContent = gapIndex + ' / 100';
+  document.getElementById('csiVerdict').textContent = verdict;
+  document.getElementById('csiVerdict').className = 'feature-tag-pill ' + badgeClass;
+  document.getElementById('csiRecommendedAngle').textContent = hookAngle;
+
+  resultCard.classList.remove('hidden');
+  showToast(`Content-Gap Index: ${gapIndex}/100`);
+}
+

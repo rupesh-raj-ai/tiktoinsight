@@ -1,6 +1,28 @@
-# robots.txt for TikTok Insight Editor APK
+# robots.txt for TikTok Insight Editor
 User-agent: *
 Allow: /
 
-# Sitemap
+# Generative & Answer Engine Crawlers (AEO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap & LLM Index
 Sitemap: https://tiktoinsight.vercel.app/sitemap.xml
