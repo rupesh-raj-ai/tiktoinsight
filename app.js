@@ -165,7 +165,7 @@ function handleBackdropClick(e) {
   }
 }
 
-// Info Modals (Privacy, Terms, VirusTotal)
+// Info Modals (Privacy, Terms, Integrity)
 function openInfoModal(title, htmlContent) {
   const modal = document.getElementById('infoModal');
   const body = document.getElementById('infoModalBody');
@@ -197,10 +197,7 @@ function openVirusModal() {
     <p><strong>Package Name:</strong> <code>com.tiktok.insight.editor.android</code></p>
     <p><strong>File Size:</strong> <code>49.5 MB (51,925,044 bytes)</code></p>
     <p><strong>SHA-256:</strong> <code style="word-break:break-all;">ceb4f9bbb4899a5e91afd662cd66a47bf9aff7d92ad90138a8c02e5f6fd86649</code></p>
-    <div style="background: #ECFDF5; border: 1px solid #A7F3D0; padding: 14px; border-radius: 8px; margin: 16px 0;">
-      <strong style="color: #059669;">Detection Ratio: 0 / 72 (Clean Build)</strong>
-      <p style="margin: 6px 0 0 0; font-size: 0.85rem; color: #047857;">Signed release package verified without adware, spyware, or root access requirements.</p>
-    </div>
+    <p>The package needs no root access. Check the SHA-256 hash above against the file you downloaded.</p>
     <p>Always verify the SHA-256 checksum on your device after downloading to confirm package authenticity.</p>
   `);
 }
