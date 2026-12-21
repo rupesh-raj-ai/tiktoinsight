@@ -62,7 +62,7 @@
       "@type": "WebPage",
       "@id": "https://tiktoinsight.vercel.app/insights-editor-apk#webpage",
       "url": "https://tiktoinsight.vercel.app/insights-editor-apk",
-      "name": "Insight Editor APK Download (v4.2.1) \u2014 TikTok Insights Editor App",
+      "name": "Insight Editor APK Download (v4.2.1) — TikTok Insights Editor App",
       "isPartOf": {
         "@id": "https://tiktoinsight.vercel.app/#website"
       },
@@ -105,6 +105,22 @@
             "@type": "Answer",
             "text": "No. It runs in standard non-rooted Android user space on Android 8.0+ and exports 4K 60FPS clips without watermarks or paywalls."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Play Protect warn about this APK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Play Protect shows a warning for any app installed from outside the Play Store. It is a policy prompt, not a scan result for this file. Check the SHA-256 checksum published on this page against your download before you continue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on Android 14 and 15?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The build is compiled against API 35, so it installs on Android 8.0 through Android 15. Android 8.0 (API 26) is the minimum."
+          }
         }
       ]
     },
@@ -128,7 +144,7 @@
     }
   ]
 }
-  </script>
+</script>
 </head>
 <body>
   <div class="ambient-glow glow-1"></div>
@@ -242,6 +258,44 @@
       </div>
     </section>
 
+    <section class="aeo-summary-section" aria-label="Before you install and install troubleshooting">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="badge badge-accent">Install</span>
+          <h2 class="section-title">Before You Install</h2>
+        </div>
+        <div class="aeo-summary-box">
+          <ul class="feature-checklist">
+            <li>Android 8.0 (API 26) or newer. This build is compiled against API 35.</li>
+            <li>About 100 MB free: the download is 49.5 MB and the installer unpacks it.</li>
+            <li>The package covers arm64-v8a, armeabi-v7a and x86_64, so there is no architecture to pick.</li>
+            <li>No root and no account. Nothing on this site asks you to sign in.</li>
+            <li>The SHA-256 checksum is published on this page, so you can check the file you downloaded against it.</li>
+          </ul>
+        </div>
+
+        <div class="section-header text-center" style="margin-top:56px;">
+          <span class="badge badge-accent">Troubleshooting</span>
+          <h2 class="section-title">If the APK Will Not Install</h2>
+          <p class="section-subtitle">The five things that actually go wrong when you install an Android app from outside the Play Store, and what to do about each.</p>
+        </div>
+        <div class="table-responsive-wrapper table-audit-wrap" style="max-width:960px;margin:0 auto;">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>What you see</th><th>Why it happens</th><th>What to do</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>&ldquo;App not installed&rdquo;</strong></td><td>An older build signed with a different key is already on the phone.</td><td>Uninstall the old app, then install this one. Export anything you saved inside the app first.</td></tr>
+              <tr><td><strong>Play Protect says the app is unsafe</strong></td><td>Play Protect warns about any app installed from outside the Play Store. That is a policy warning, not a scan of this file.</td><td>Only continue if the SHA-256 checksum on this page matches your download.</td></tr>
+              <tr><td><strong>&ldquo;Can&rsquo;t open file&rdquo;, or nothing happens</strong></td><td>The download did not finish, or the browser is not allowed to install apps.</td><td>Re-download, check the file is 49.5 MB, then allow &ldquo;Install unknown apps&rdquo; for your browser or file manager.</td></tr>
+              <tr><td><strong>Installer says the file is corrupt</strong></td><td>The download was interrupted, usually on a weak connection.</td><td>Delete the file, download it again, and compare the SHA-256 checksum.</td></tr>
+              <tr><td><strong>Install button greyed out</strong></td><td>Storage is full, or the phone is older than Android 8.0.</td><td>Free up space, and check Settings &gt; About phone for your Android version.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="faq-section" id="faq">
       <div class="container">
         <div class="section-header text-center">
@@ -255,6 +309,20 @@
               <span class="faq-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
             </summary>
             <div class="faq-answer"><p>Download tiktok.insight.editor.apk, open your device Downloads folder, allow installation from unknown sources for your browser or file manager if prompted, and tap Install.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Why does Play Protect warn about this APK?</span>
+              <span class="faq-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer"><p>Play Protect shows a warning for any app installed from outside the Play Store. It is a policy prompt, not a scan result for this file. Check the SHA-256 checksum published on this page against your download before you continue.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Does it work on Android 14 and 15?</span>
+              <span class="faq-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </summary>
+            <div class="faq-answer"><p>Yes. The build is compiled against API 35, so it installs on Android 8.0 through Android 15. Android 8.0 (API 26) is the minimum.</p></div>
           </details>
           <details class="faq-item">
             <summary class="faq-question">
