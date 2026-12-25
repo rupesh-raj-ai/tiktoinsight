@@ -458,3 +458,159 @@ function analyzeSearchGap() {
   showToast(`Content-Gap Index: ${gapIndex}/100`);
 }
 
+
+// ==========================================================================
+// EXPANDED EVERGREEN CREATOR UTILITIES (Search Insights, Hook Gen, PNG Export)
+// ==========================================================================
+
+const EVERGREEN_INSIGHT_TOPICS = [
+  { niche: 'editing', topic: '9:16 safe zone caption placement', demand: 88, supply: 26, hook: 'Stop letting TikTok buttons cover your subtitles—use this exact margin.' },
+  { niche: 'editing', topic: '3-second retention cut pacing', demand: 92, supply: 34, hook: 'If viewers swipe in 3 seconds, your intro is missing this one cut.' },
+  { niche: 'editing', topic: '4K 60FPS export bitrate settings', demand: 84, supply: 31, hook: 'Why your 4K uploads look blurry—and the export settings that fix it.' },
+  { niche: 'ai-tech', topic: 'free browser AI workflow automation', demand: 94, supply: 38, hook: 'Nobody talks about this free browser workflow that saves 4 hours a day.' },
+  { niche: 'ai-tech', topic: 'local offline video editing tools', demand: 81, supply: 22, hook: 'Stop paying monthly subscriptions when this free tool runs locally.' },
+  { niche: 'finance', topic: 'zero-based budget sheet walkthrough', demand: 86, supply: 29, hook: 'Never track expenses manually again—copy this 3-column layout.' },
+  { niche: 'finance', topic: 'creator affiliate clipping payouts', demand: 89, supply: 33, hook: 'Here is how clipping teams keep 70% retention past the 5-second mark.' },
+  { niche: 'fitness', topic: 'desk posture 5-minute mobility reset', demand: 85, supply: 27, hook: 'Warning: if you sit 8 hours a day, do this 60-second reset now.' },
+  { niche: 'fitness', topic: 'beginner home strength split without gear', demand: 82, supply: 35, hook: 'Stop skipping workouts—this 15-minute routine needs zero equipment.' },
+  { niche: 'education', topic: 'active recall study sprint timer', demand: 87, supply: 24, hook: 'How to retain twice as much in half the study time using active recall.' },
+  { niche: 'education', topic: 'spreadsheet formula shortcuts guide', demand: 80, supply: 21, hook: 'Stop typing formulas manually—these 3 shortcuts finish sheets fast.' },
+  { niche: 'gaming', topic: 'low-latency recording OBS settings', demand: 83, supply: 28, hook: 'Fix choppy gameplay clips in 30 seconds with these encoder settings.' }
+];
+
+function filterSearchInsights() {
+  const niche = document.getElementById('csiNicheFilter')?.value || 'all';
+  const query = (document.getElementById('csiTableFilterInput')?.value || '').toLowerCase().trim();
+  const tbody = document.getElementById('csiTopicsTableBody');
+  if (!tbody) return;
+
+  const filtered = EVERGREEN_INSIGHT_TOPICS.filter(item => {
+    const nicheMatch = niche === 'all' || item.niche === niche;
+    const textMatch = !query || item.topic.toLowerCase().includes(query) || item.hook.toLowerCase().includes(query);
+    return nicheMatch && textMatch;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">No matching insight topics. Try clearing the filter or score a custom topic below.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(item => {
+    const gap = Math.min(99, Math.max(10, Math.round((item.demand * 1.15) - (item.supply * 0.65) + 25)));
+    const badgeClass = gap >= 72 ? 'pill-green' : 'pill-cyan';
+    const safeTopic = item.topic.replace(/'/g, "\\'");
+    return `<tr>
+      <td><strong>${item.topic}</strong><span class="cell-meta-note">${item.hook}</span></td>
+      <td>${item.demand} / 100</td>
+      <td><span class="feature-tag-pill ${badgeClass}">Gap ${gap}/100</span></td>
+      <td><button type="button" class="copy-btn" onclick="loadTopicIntoGapScorer('${safeTopic}', ${item.demand}, ${item.supply})">Analyze Gap</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function loadTopicIntoGapScorer(topic, demand, supply) {
+  const kw = document.getElementById('csiKeywordInput');
+  const vol = document.getElementById('csiSearchVolume');
+  const sup = document.getElementById('csiVideoSupply');
+  if (kw) kw.value = topic;
+  if (vol) vol.value = demand;
+  if (sup) sup.value = supply;
+  analyzeSearchGap();
+  document.getElementById('csi-tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+const HOOK_TEMPLATES = {
+  curiosity: [
+    'Nobody talks about this hidden {topic} detail—watch what happens at 3 seconds.',
+    'Why 90% of creators miss this simple {topic} trick before posting.',
+    'The truth about {topic} that completely changes your watch-time curve.'
+  ],
+  stakes: [
+    'Stop scrolling if you are making this {topic} mistake on every upload.',
+    'Never publish another {topic} clip until you check this one setting first.',
+    'Warning: this {topic} habit kills your first 500-view test cohort.'
+  ],
+  hack: [
+    'Here is the exact free {topic} workflow to double 3-second retention.',
+    'How to fix your {topic} pacing in under 30 seconds without paid software.',
+    'Try this secret {topic} layout on your next vertical 9:16 video.'
+  ],
+  transformation: [
+    'How switching one {topic} setting took clips from 300 views to viral FYP.',
+    'Before vs. after fixing {topic} margins—see the retention difference.',
+    'What changed when we tested this {topic} opening hook across 10 clips.'
+  ]
+};
+
+function generateHooksByNiche() {
+  const topic = (document.getElementById('hookTopicInput')?.value || 'short-form video').trim();
+  const archetype = document.getElementById('hookArchetypeSelect')?.value || 'curiosity';
+  const listEl = document.getElementById('generatedHooksList');
+  if (!listEl) return;
+
+  const templates = HOOK_TEMPLATES[archetype] || HOOK_TEMPLATES.curiosity;
+  listEl.innerHTML = templates.map(tpl => {
+    const line = tpl.replace(/\{topic\}/g, topic);
+    const escaped = line.replace(/'/g, "\\'");
+    return `<div class="generated-hook-row">
+      <span>${line}</span>
+      <button type="button" class="copy-btn" onclick="applyGeneratedHook('${escaped}')">Use &amp; Score</button>
+    </div>`;
+  }).join('');
+  showToast('Generated 3 opening hooks — tap "Use & Score" to test any line!');
+}
+
+function applyGeneratedHook(text) {
+  const box = document.getElementById('hookInputText');
+  if (box) {
+    box.value = text;
+    analyzeHookScript();
+  }
+}
+
+function downloadSafeZonePng() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.clearRect(0, 0, 1080, 1920);
+  ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+  ctx.fillRect(0, 0, 1080, 130);
+  ctx.fillRect(910, 130, 170, 1370);
+  ctx.fillRect(0, 1500, 1080, 420);
+
+  ctx.strokeStyle = '#10B981';
+  ctx.lineWidth = 6;
+  ctx.setLineDash([18, 12]);
+  ctx.strokeRect(60, 130, 850, 1370);
+
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#10B981';
+  ctx.font = 'bold 34px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SAFE ZONE: 850 x 1370 px (Keep Captions Inside)', 485, 200);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('TOP UI HEADER HAZARD (130 px)', 540, 78);
+  ctx.fillText('BOTTOM CAPTIONS & AUDIO HAZARD (420 px)', 540, 1710);
+
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'tiktok-safe-zone-1080x1920.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('Downloaded 1080x1920 transparent Safe Zone PNG!');
+  }, 'image/png');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  filterSearchInsights();
+});

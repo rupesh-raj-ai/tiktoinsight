@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Creator Search Insights: What It Is & How to Open It</title>
-  <meta name="title" content="Creator Search Insights: What It Is & How to Open It">
-  <meta name="description" content="Creator Search Insights is TikTok's free in-app tool that shows what people search for. How to open it, what Content gap means, and fixes when it is not showing.">
+  <title>View Creator Search Insights — Free Content Gap Explorer &amp; Guide</title>
+  <meta name="title" content="View Creator Search Insights — Free Content Gap Explorer &amp; Guide">
+  <meta name="description" content="View creator search insights and explore low-competition content gaps by niche right in your browser. Includes step-by-step instructions to open Creator Search Insights and fixes if missing.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tiktoinsight.vercel.app/creator-search-insights">
 
@@ -41,6 +41,8 @@
 .csi-list li{font-size:0.96rem;color:var(--text-secondary);line-height:1.6;padding-left:20px;position:relative;}
 .csi-list li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--brand-cyan-dark);}
 .csi-list strong{color:var(--text-primary);}
+
+.generated-hooks-wrap{display:flex;flex-direction:column;gap:8px;margin-top:12px;}.generated-hook-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 12px;font-size:0.84rem;color:var(--text-primary);text-align:left;}
 </style>
 
   <script type="application/ld+json">
@@ -211,7 +213,7 @@
   <main>
     <section class="subpage-hero">
       <div class="container">
-        <span class="badge badge-accent">TikTok Search Guide • Updated December 2026</span>
+        <span class="badge badge-accent">Evergreen TikTok Search Tool • Free Browser Explorer &amp; Guide</span>
         <h1>Creator <span class="gradient-text">Search Insights</span>: What It Is and How to Open It</h1>
         <p class="hero-lead">Creator Search Insights is the free tool inside TikTok that shows the topics people search for. Below: how to open it in the app, what the Content gap filter actually does, and what to check when it is not showing. Under that, a browser tool that scores a search topic for you.</p>
       </div>
@@ -231,7 +233,39 @@
 
 
 
-    <section class="aeo-summary-section" aria-label="How to open Creator Search Insights">
+    
+    <section class="creator-tools-section" id="csi-explorer" aria-label="Creator Search Insights Explorer">
+      <div class="container">
+        <div class="tool-card-box">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+            <div>
+              <h2 style="font-size:1.35rem;font-weight:800;margin-bottom:4px;">Interactive Creator Search Insights Explorer</h2>
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">Filter evergreen high-demand, low-supply topic blueprints by niche and click Analyze Gap to test custom scores.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <select id="csiNicheFilter" class="tool-select" style="width:auto;min-width:170px;" onchange="filterSearchInsights()">
+                <option value="all">All Creator Niches</option>
+                <option value="editing">Video Editing &amp; CapCut</option>
+                <option value="ai-tech">AI &amp; Browser Workflows</option>
+                <option value="finance">Finance &amp; Whop Clipping</option>
+                <option value="fitness">Fitness &amp; Mobility</option>
+                <option value="education">Education &amp; Productivity</option>
+                <option value="gaming">Gaming &amp; OBS</option>
+              </select>
+              <input type="text" id="csiTableFilterInput" class="tool-input" style="width:auto;min-width:210px;" placeholder="Filter topic or keyword..." oninput="filterSearchInsights()">
+            </div>
+          </div>
+          <div class="table-responsive-wrapper" style="margin-top:0;">
+            <table class="comparison-table audit-comparison-table">
+              <thead><tr><th>Search Query &amp; Opening Hook</th><th>Search Demand</th><th>Content Gap</th><th>Action</th></tr></thead>
+              <tbody id="csiTopicsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="aeo-summary-section" aria-label="How to open Creator Search Insights">
       <div class="container">
         <div class="section-header text-center">
           <span class="badge badge-accent">Steps</span>

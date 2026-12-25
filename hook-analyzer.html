@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TikTok Hook Analyzer & 3-Second Viral Hook Scorer — Free Tool</title>
-  <meta name="title" content="TikTok Hook Analyzer & 3-Second Viral Hook Scorer — Free Tool">
-  <meta name="description" content="Score your opening 3-second TikTok script hook in your browser. Detect trigger words, measure spoken pacing (6–14 words), and reduce swipe-away drop-offs.">
+  <title>TikTok Hook Generator &amp; 3-Second Viral Hook Scorer — Free Tool</title>
+  <meta name="title" content="TikTok Hook Generator &amp; 3-Second Viral Hook Scorer — Free Tool">
+  <meta name="description" content="Generate high-retention 3-second TikTok hooks by topic and score any opening script (0–100) for trigger words, spoken pacing (6–14 words), and swipe-away risk. Free browser tool.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://tiktoinsight.vercel.app/hook-analyzer">
 
@@ -34,6 +34,8 @@
   
 .aeo-summary-box .feature-checklist li{display:block;font-size:0.95rem;line-height:1.6;color:var(--text-secondary);}
 .aeo-summary-box .feature-checklist li strong{color:var(--text-primary);}
+
+.generated-hooks-wrap{display:flex;flex-direction:column;gap:8px;margin-top:12px;}.generated-hook-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 12px;font-size:0.84rem;color:var(--text-primary);text-align:left;}
 </style>
 
   <script type="application/ld+json">
@@ -213,7 +215,15 @@
           <div class="tool-grid-layout">
             <div class="tool-input-col">
               <div class="form-group-tool">
-                <label for="hookInputText">Opening 3-Second Script Hook:</label>
+                <label for="hookTopicInput">1. Topic or Niche (Generate 3 Hooks):</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" id="hookTopicInput" class="tool-input" style="flex:1;min-width:180px;" value="CapCut retention editing" placeholder="e.g. home workout, AI workflow">
+                  <button type="button" class="copy-btn" style="padding:10px 16px;" onclick="generateHooksByNiche()">Generate 3 Hooks</button>
+                </div>
+                <div id="generatedHooksList" class="generated-hooks-wrap"></div>
+              </div>
+              <div class="form-group-tool">
+                <label for="hookInputText">2. Opening 3-Second Script Hook to Score:</label>
                 <textarea id="hookInputText" class="tool-textarea" placeholder="e.g. Stop scrolling if you want to know the secret algorithm hack nobody talks about..."></textarea>
               </div>
               <div class="form-group-tool">
