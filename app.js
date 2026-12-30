@@ -500,10 +500,10 @@ function filterSearchInsights() {
     const badgeClass = gap >= 72 ? 'pill-green' : 'pill-cyan';
     const safeTopic = item.topic.replace(/'/g, "\\'");
     return `<tr>
-      <td><strong>${item.topic}</strong><span class="cell-meta-note">${item.hook}</span></td>
-      <td>${item.demand} / 100</td>
-      <td><span class="feature-tag-pill ${badgeClass}">Gap ${gap}/100</span></td>
-      <td><button type="button" class="copy-btn" onclick="loadTopicIntoGapScorer('${safeTopic}', ${item.demand}, ${item.supply})">Analyze Gap</button></td>
+      <td data-label="Topic"><strong>${item.topic}</strong><span class="cell-meta-note">${item.hook}</span></td>
+      <td data-label="Search demand">${item.demand} / 100</td>
+      <td data-label="Content gap"><span class="feature-tag-pill ${badgeClass}">Gap ${gap}/100</span></td>
+      <td data-label="Action"><button type="button" class="copy-btn" onclick="loadTopicIntoGapScorer('${safeTopic}', ${item.demand}, ${item.supply})">Analyze Gap</button></td>
     </tr>`;
   }).join('');
 }

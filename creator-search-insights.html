@@ -43,6 +43,18 @@
 .csi-list strong{color:var(--text-primary);}
 
 .generated-hooks-wrap{display:flex;flex-direction:column;gap:8px;margin-top:12px;}.generated-hook-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFFFFF;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 12px;font-size:0.84rem;color:var(--text-primary);text-align:left;}
+
+@media (max-width:768px){
+  #csi-explorer .table-responsive-wrapper{overflow-x:visible;}
+  #csi-explorer table thead{display:none;}
+  #csi-explorer table,#csi-explorer tbody,#csi-explorer tr,#csi-explorer td{display:block;width:100%;}
+  #csi-explorer tr{border:1px solid var(--border-subtle);border-radius:var(--radius-md);background:#FFFFFF;padding:12px 14px;margin-bottom:12px;}
+  #csi-explorer td{border:0;padding:5px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;}
+  #csi-explorer td::before{content:attr(data-label);flex:0 0 auto;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-tertiary);}
+  #csi-explorer td:first-child{display:block;padding-bottom:10px;}
+  #csi-explorer td:first-child::before{display:block;margin-bottom:6px;}
+  #csi-explorer .cell-meta-note{display:block;margin-top:4px;}
+}
 </style>
 
   <script type="application/ld+json">
