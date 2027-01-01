@@ -1,19 +1,23 @@
 # TikTok Insight Editor — Evergreen Creator Utilities & Android App
 
-> TikTok Insight Editor is a free, evergreen short-form video optimization suite and Android utility (`com.tiktok.insight.editor.android`). It combines browser-based creator diagnostics with an offline-capable vertical 4K 60FPS mobile editor without watermarks or accounts.
+> TikTok Insight Editor is a free short-form video optimization suite and Android utility (`com.tiktok.insight.editor.android`). It combines browser-based creator diagnostics with an offline vertical 4K 60FPS mobile editor, with no watermarks and no accounts.
+
+## Scope note
+
+This site does not host, provide or sell TikTok's Creator Search Insights. It explains where that tool lives inside the TikTok app and offers a separate browser explorer for scoring a search topic.
 
 ## Primary Evergreen Tools & Pages
 
-- [TikTok Insight Editor Hub](https://tiktoinsight.vercel.app/): Main portal hosting the interactive browser tools (3-second viral hook scorer, 9:16 safe zone simulator, 90-day retention velocity calculator), technical benchmark comparisons, and direct Android APK access.
-- [Insights Editor APK Download](https://tiktoinsight.vercel.app/insights-editor-apk): Verified Android package specifications (`v4.2.1`, `49.5 MB`, `51,925,044 bytes`, SHA-256 `ceb4f9bbb4899a5e91afd662cd66a47bf9aff7d92ad90138a8c02e5f6fd86649`), Android 8.0+ compatibility details, and installation walkthrough.
-- [Creator Search Insights Content-Gap Tool](https://tiktoinsight.vercel.app/creator-search-insights): Interactive browser utility and reference framework for finding high-demand, low-supply short-form search topics and pairing them with opening hooks.
-- [3-Second Viral Hook Analyzer](https://tiktoinsight.vercel.app/hook-analyzer): Browser tool that evaluates opening 3-second scripts for trigger words, pacing (ideal 6–14 words), and swipe-away cliff risk.
-- [9:16 TikTok Safe Zone Checker](https://tiktoinsight.vercel.app/safe-zone-checker): Interactive vertical preview overlay and pixel-margin specification table ensuring captions never overlap native like, comment, share, or caption UI elements.
-- [Retention & FYP Velocity Calculator](https://tiktoinsight.vercel.app/retention-calculator): Calculates watch-time ratio and estimates algorithmic distribution tiers across 3-month / 90-day video cohorts.
+- [TikTok Insight Editor Hub](https://tiktoinsight.vercel.app/): Main portal for the browser tools (3-second hook scorer with hook generator, 9:16 safe zone simulator, 90-day retention velocity calculator), benchmark tables, and the direct Android APK download.
+- [Insight Editor APK Download](https://tiktoinsight.vercel.app/insights-editor-apk): Android package specifications (`v4.2.1`, `49.5 MB`, `51,925,044` bytes, SHA-256 `ceb4f9bbb4899a5e91afd662cd66a47bf9aff7d92ad90138a8c02e5f6fd86649`), Android 8.0+ compatibility, install checklist and troubleshooting.
+- [Creator Search Insights Guide & Explorer](https://tiktoinsight.vercel.app/creator-search-insights): How to open Creator Search Insights in the app, what the Content gap filter shows, what to check when it is missing, plus a browser explorer that scores a topic for demand against video supply.
+- [3-Second Hook Analyzer & Hook Generator](https://tiktoinsight.vercel.app/hook-analyzer): Scores an opening line for trigger words, pacing (ideal 6-14 words) and swipe-away risk, and generates three hook drafts for a topic. Includes a hook-writing guide and four hook formulas.
+- [9:16 TikTok Safe Zone Checker](https://tiktoinsight.vercel.app/safe-zone-checker): Vertical preview overlay, pixel-margin table (top 130 px, bottom 360-420 px, right 140-180 px, left 60 px), a text-placement guide and a pre-export checklist.
+- [Retention & FYP Velocity Calculator](https://tiktoinsight.vercel.app/retention-calculator): Calculates watch ratio, completion and rewatch against distribution tiers, with a worked example and a drop-off diagnosis guide.
 
 ## Core Technical Facts
 
-- Platform: Web (all modern browsers) & Android 8.0+ (API 26–35)
-- License: Freeware, no watermarks, no root required
-- Processing: 100% client-side in browser tools; local device processing in Android app
+- Platform: Web (all modern browsers) and Android 8.0+ (API 26-35)
+- License: freeware, no watermarks, no root required
+- Processing: browser tools run client-side; the Android app processes on device
 - Support: https://t.me/JARVIS75
